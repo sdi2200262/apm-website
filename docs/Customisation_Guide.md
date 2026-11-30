@@ -23,7 +23,7 @@ The workflow:
 
 1. Fork or template the repository.
 2. Change the templates, add skills, adjust procedures.
-3. Run `npm ci` in the repository, then build with `VERSION=1.2.0 npm run build:release`, using your intended template version.
+3. Run `npm ci` in the repository, then build with `VERSION=1.3.0 npm run build:release`, using your intended template version.
 4. Inspect the ZIPs and `apm-release.json` in `dist/`: check installed paths, resolved placeholders and references. Try changed instructions in a separate project.
 5. Create a version tag and GitHub Release, and attach the ZIPs and manifest. Adapt the repository's release workflow before using it.
 6. Install with `apm custom -r owner/repo`.
@@ -37,7 +37,7 @@ For a working example, [apm-atlassian](https://github.com/sdi2200262/apm-atlassi
 Two files configure the build:
 
 - **`build/build-config.json`** lists target IDs, display names, bundle names, skill and guide directories, and the minimum CLI version. Official targets are `agents` and `claude`, plus the research-preview `agents-single-skill` and `claude-single-skill`, which set `format` to `single-skill` and build from the entry skill in `templates/entrypoints/`. A target can declare older IDs it `replaces` so updates consolidate them, and targets it `conflictsWith` so the CLI refuses to install both.
-- **`build/processors/placeholders.js`** resolves `{VERSION}`, `{SKILL_PATH:name}`, `{SKILL_DIR:name}`, `{GUIDE_PATH:name}`, `{OTHER_SKILLS_DIR}` (`.agents/skills/` in Claude Code bundles, `.claude/skills/` in the others), `{START_MANAGER}` and `{CLAUDE_ONLY:text}`.
+- **`build/processors/placeholders.js`** resolves `{VERSION}`, `{SKILL_PATH:name}`, `{SKILL_DIR:name}`, `{GUIDE_PATH:name}`, `{OTHER_SKILLS_DIR}` (`.agents/skills/` in Claude Code bundles, `.claude/skills/` in the others), `{START_MANAGER}`, `{START_WORKER}`, `{CHECK_TASKS}`, `{CHECK_REPORTS}` and `{CLAUDE_ONLY:text}`.
 
 Set `VERSION` when building locally. The Release Templates workflow sets it from the version input, or increments the latest stable patch when the input is empty.
 
@@ -60,7 +60,7 @@ Follow the authoring standards in `templates/_standards/`; they are not shipped 
 
 ## Installing and Sharing
 
-`apm update` uses the installed repository. Custom releases have no major-version filter, but manifest and minimum-CLI checks still apply. Private repositories need `GITHUB_TOKEN` or a signed-in `gh` CLI. See the [CLI Guide](CLI_Guide.md#apm-custom) for release selection and saved repositories.
+`apm update` uses the installed repository. Custom releases have no major-version filter, but manifest and minimum-CLI checks still apply. Custom templates used with `--session-dir` must support keeping `.apm/` in a separate directory from the workspace. Private repositories need `GITHUB_TOKEN` or a signed-in `gh` CLI. See the [CLI Guide](CLI_Guide.md#apm-custom) for release selection and saved repositories.
 
 When you share a repository, describe in its README what you changed, why, and how its behaviour differs from the official release.
 
