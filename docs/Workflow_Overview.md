@@ -32,13 +32,13 @@ The Planner works with you during Context Gathering to agree what the session wi
 
 ### Context Gathering
 
-The Planner surveys your repositories, existing materials, instructions and archives, and checks its findings against the current codebase. It asks you when it's unclear which sources govern.
+The Planner surveys your workspace, existing materials, instructions and archives, and checks its findings against the current project files. It asks you when it's unclear which sources govern.
 
 The Planner's questions cover three topics:
 
 1. **Existing Materials and Vision** - Purpose, scope, deliverables and prior work.
 2. **Technical Requirements** - Design choices, constraints, dependencies, risks and validation.
-3. **Implementation Approach, Quality and Coordination** - Tools, quality, how the agents will work together, and where you want to stay involved. Where you use version control, agree on base branches, branch and commit conventions, and whether to track APM files.
+3. **Implementation Approach, Quality and Coordination** - Tools, quality, how the agents will work together, and where you want to stay involved. Agree separately on version control for your project, including repositories, branches, commits, integration and publishing if used, and on whether and how to version-control `.apm/`.
 
 The Planner has at least one exchange with you on each topic and returns to earlier topics when later answers affect them. It signals when the conversation moves to a new topic. Where the context already answers its questions, it confirms its understanding and asks what to add or correct. When planning depends on implementation results, the Planner usually recommends a later session.
 
@@ -60,7 +60,7 @@ The Manager coordinates repeated cycles of assignment, execution, logging and re
 
 ### First Manager Initialisation
 
-The Manager reads the planning documents and explores the working codebases. It presents its understanding for your approval. If the session uses version control, it includes the setup for the first work and the conventions it will follow. After approval, it populates the Tracker, applies any agreed setup and starts ready work.
+The Manager reads the planning documents and explores the workspace. It presents its understanding for your approval. Where version control is used, it explains both the setup for the first Tasks and how it will handle `.apm/`. After approval, it populates the Tracker, applies any agreed setup and starts ready work.
 
 ### Task Cycles
 
@@ -135,7 +135,7 @@ The Manager then reports the deliverables, findings that matter for later work, 
 A larger goal can span several APM sessions. Before summarising or archiving, pause active work and record what's unfinished; if you stop early, the Manager does this with you.
 
 1. **Summarise** - Invoke `apm-8-summarize-session` in a new conversation, or ask the Manager at completion or early stopping. It checks the Tracker and Memory against the deliverables and writes `.apm/session.summary.md` with outcomes, decisions, validation and open issues.
-2. **Archive** - Run [`apm archive`](CLI_Guide.md#apm-archive), optionally with `--name <name>`. It preserves the session's `.apm/` files and linked Git worktrees under `.apm/worktrees/` before clearing active files and installed instructions. Archiving does not finish, commit or merge work.
+2. **Archive** - Run [`apm archive`](CLI_Guide.md#apm-archive), optionally with `--name <name>`. Without `--name`, it defaults to the session name or session ID. It preserves the session's `.apm/` files and linked Git worktrees under `.apm/worktrees/` before clearing active session files and metadata, leaving installed skills and guides in place. Archiving does not finish, commit or merge work.
 3. **Continue** - Run `apm init`, then invoke `apm-1-initiate-planner` in a new conversation. The Planner checks relevant archives against the current workspace.
 
 ## Next Steps
