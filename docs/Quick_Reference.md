@@ -34,13 +34,14 @@ Run these in a terminal in the project workspace:
 | `apm init` | Initialise APM with official templates |
 | `apm custom -r owner/repo` | Initialise from a custom repository |
 | `apm update` | Archive the session and install an available update from its source |
-| `apm archive` | Archive the session to `.apm/archives/`, then clear the session files and installed templates |
+| `apm archive` | Archive the session to `.apm/archives/`, then clear active session files and metadata |
 | `apm archive --name my-feature` | Archive with a custom name |
 | `apm add -a claude` | Add an installation target |
 | `apm remove -a claude` | Remove an installation target |
-| `apm status` | Show current installation state |
+| `apm restore` | Restore installed skills and guides from session metadata |
+| `apm status` | Show current session metadata and installed skills and guides |
 
-For every option, see the [CLI Guide](CLI_Guide.md).
+For `--session-dir`, session naming and all other options, see the [CLI Guide](CLI_Guide.md).
 
 ## Project Structure
 
@@ -48,10 +49,11 @@ For every option, see the [CLI Guide](CLI_Guide.md).
 
 ```text
 .apm/
+├── .gitignore           # Excludes active and archived Git worktrees
 ├── spec.md              # What to deliver (requirements, design, acceptance criteria)
 ├── plan.md              # How to deliver it (Stages, Tasks, dependencies, checks)
 ├── tracker.md           # Progress, next actions and blockers
-├── metadata.json        # Installation metadata (source, version, assistants)
+├── metadata.json        # Session metadata (ID, name, source, version, targets)
 ├── session.summary.md   # Optional, from /apm-8-summarize-session
 ├── research/            # Optional research records agreed for the session
 ├── memory/
@@ -116,6 +118,6 @@ For context lost without a Handoff, see [Recovery](Troubleshooting_Guide.md#cont
 To stop early, tell the Manager; it pauses active work and records what's unfinished. An optional `/apm-8-summarize-session` can run in a new chat or in the Manager's chat. To archive and start another session:
 
 ```bash
-apm archive                        # archive the session, then clear session files and templates
-apm init                           # reinstall and start a new session (the Planner detects past archives)
+apm archive                        # archive the session, then clear active session files
+apm init                           # start a new session (the Planner detects past archives)
 ```

@@ -22,11 +22,11 @@ Both use the same extraction process. See [CLI versioning](CLI_Guide.md#versioni
 
 A bundle is a ZIP archive extracted into your project. It can overwrite project files and install instructions that tell an agent to run harmful commands or expose data. Official bundles use `.agents/`, `.claude/` and `.apm/` by convention; custom bundles can use other project paths.
 
-The CLI checks archive-entry paths against the project root, skips entries under `.apm/archives/` and refuses extraction through existing symbolic links within the project. It does not scan content or verify release signatures. Installation extracts files without running bundle scripts, but agents may act on those instructions later. Updates and archives also move session files and remove installed files recorded in metadata.
+The CLI checks archive-entry paths against the project root, skips entries under `.apm/archives/` and refuses extraction through existing symbolic links within the project. It does not scan content or verify release signatures. Installation extracts files without running bundle scripts, but agents may act on those instructions later. Archives and updates move session files and clear active session files. Updates also remove obsolete installed files recorded in metadata.
 
 ## The Security Disclaimer
 
-Installing, adding or updating from a custom repository requires your acknowledgement that its templates are unreviewed. After you install or update from a repository you haven't saved, the CLI offers to save it and then asks whether to skip the disclaimer in future. Answering yes sets `skipDisclaimer` and suppresses the prompt on later use. Repositories saved with `apm custom --add-repo` keep the prompt. This setting does not verify the repository or warn if it is later compromised.
+Installing, adding, updating or restoring from a custom repository requires your acknowledgement that its templates are unreviewed. After you install or update from a repository you haven't saved, the CLI offers to save it and then asks whether to skip the disclaimer in future. Answering yes sets `skipDisclaimer` and suppresses the prompt on later use. Repositories saved with `apm custom --add-repo` keep the prompt. This setting does not verify the repository or warn if it is later compromised.
 
 To manage saved repositories:
 

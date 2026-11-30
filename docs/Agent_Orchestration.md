@@ -15,7 +15,7 @@ The [Planner, Manager and Workers](Agent_Roles.md) coordinate through planning d
 
 The Planner creates two documents:
 
-- **Spec** (`.apm/spec.md`) - Intended outcomes, required behaviour, design decisions, acceptance criteria and constraints, including the version control agreement.
+- **Spec** (`.apm/spec.md`) - Intended outcomes, required behaviour, design decisions, acceptance criteria and constraints, including separate version control agreements for your project and for `.apm/`.
 - **Plan** (`.apm/plan.md`) - How to deliver and check the work through ordered milestones called **Stages**, each containing bounded units of work called **Tasks**. Each Task names who carries it out (the Manager or a Worker), its dependencies, outputs and checks.
 
 Lasting workspace conventions live in workspace-root `AGENTS.md`. The Planner proposes changes to it for your approval, and the Manager and Workers keep it current. For Claude Code, when both files exist, the Planner adds an import of `AGENTS.md` to `CLAUDE.md`, preserving your instructions.
@@ -36,7 +36,7 @@ When APM uses separate Worker conversations, their messages go through the Messa
 | **Report Bus** | `report.md` | A Task Report from the Worker: the outcome and Task Log path |
 | **Handoff Bus** | `handoff.md` | A Handoff Prompt: instructions for a fresh conversation |
 
-The Manager's folder holds only `handoff.md`, for its own Handoffs. Each file holds one message at a time; its reader clears it after processing.
+The Manager's folder holds only `handoff.md`, for its own Handoffs. Each file holds one message at a time; its reader clears it after processing. Message Bus and Handoff files record the session ID so agents verify they match the active session.
 
 You deliver each message by invoking a skill in its recipient's conversation. [Getting Started](Getting_Started.md#working-with-a-worker) walks through the delivery steps.
 
