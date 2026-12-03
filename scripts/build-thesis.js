@@ -6,7 +6,7 @@ const { execFileSync } = require('child_process');
 // Downloads the source at that tag and the release's compiled thesis.pdf/.aux/.bbl into .thesis/<commit>/
 // (kept until the tag moves), then converts it with pandoc and scripts/thesis.lua into research/thesis/
 // (one MDX page per chapter), research/thesis.json (overview page data) and static/research/thesis.pdf.
-// All three are generated: don't edit or commit them. Needs pandoc 3 on PATH.
+// All three are generated: don't edit or commit them. Needs pandoc 3.10 or newer on PATH, as in the deploy workflow.
 const REPO = 'https://github.com/sdi2200262/bsc-apm-thesis';
 const CSL = 'https://raw.githubusercontent.com/citation-style-language/styles/1ccf4696be22ea0b55f83cc9163bde3061fddb0a/ieee.csl';
 const root = path.join(__dirname, '..');
@@ -34,9 +34,25 @@ function expand(src, file) {
   return tex.replace(/\\(?:input|InputTableRows)\{([^}]+)\}/g, (_, f) => expand(src, f));
 }
 
+// Older pandoc doesn't keep table labels, so the filter would fail with "label not found".
+function checkPandoc() {
+  const MIN = [3, 10];
+  let version;
+  try {
+    version = execFileSync('pandoc', ['--version']).toString().match(/^pandoc ([\d.]+)/)[1];
+  } catch {
+    throw new Error(`pandoc not found: install pandoc ${MIN.join('.')} or newer`);
+  }
+  const [major, minor] = version.split('.').map(Number);
+  if (major < MIN[0] || (major === MIN[0] && minor < MIN[1])) {
+    throw new Error(`pandoc ${version} is too old: install pandoc ${MIN.join('.')} or newer from https://github.com/jgm/pandoc/releases`);
+  }
+}
+
 const plain = (tex) => execFileSync('pandoc', ['-f', 'latex', '-t', 'plain', '--wrap=none'], { input: tex }).toString().trim();
 
 async function main() {
+  checkPandoc();
   const commit = execFileSync('git', ['ls-remote', REPO, 'refs/tags/latest']).toString().split('\t')[0];
   const src = path.join(root, '.thesis', commit);
   if (!fs.existsSync(path.join(src, 'build'))) {
