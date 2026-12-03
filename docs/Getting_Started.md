@@ -27,7 +27,7 @@ In your project directory, run:
 apm init
 ```
 
-Choose `agents` for agents using `AGENTS.md` and `.agents/skills/`, such as Codex, OpenCode and Cursor, or `claude` for Claude Code. To install both:
+Choose `agents` for agents using `AGENTS.md` and `.agents/skills/`, such as Codex, OpenCode and Antigravity, or `claude` for Claude Code. To install both:
 
 ```bash
 apm init -a agents claude
