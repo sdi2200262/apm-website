@@ -11,7 +11,7 @@ import Diagram from '@site/src/components/Diagram';
 
 **A spec-driven multi-agent framework for AI-assisted software engineering.**
 
-APM is an open-source framework for AI-assisted software development, working with Claude Code and assistants that use `AGENTS.md` and `.agents/skills/`, such as Codex, OpenCode and Cursor. Instead of working in a single, increasingly long conversation, APM structures your work into a coordinated system where different agents handle planning, coordination, and execution. You choose where and how you take part.
+APM is an open-source framework for AI-assisted software development, working with Claude Code and assistants that use `AGENTS.md` and `.agents/skills/`, such as Codex, OpenCode and Antigravity. Instead of working in a single, increasingly long conversation, APM structures your work into a coordinated system where different agents handle planning, coordination, and execution. You choose where and how you take part.
 
 ## The Problem
 

@@ -133,7 +133,7 @@ function GettingStarted() {
                   <img className="target-icon-dark" src={`${assistants}${name}-dark.svg`} alt="" />
                 </span>
               ))}
-              <img className="target-icon" src={`${assistants}cursor.svg`} alt="" />
+              <img className="target-icon" src={`${assistants}antigravity.png`} alt="" />
               <svg className="target-icon target-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
             </span>
             <span>Any agent that uses <code>.agents/</code> and <code>AGENTS.md</code></span>
