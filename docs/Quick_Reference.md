@@ -24,6 +24,7 @@ Invoke these skills by name in your agent conversations. Examples use Claude Cod
 | `/apm-7-handoff-worker` | Initiate Worker Handoff before context fills |
 | `/apm-8-summarize-session` | Summarise a session and offer to archive it |
 | `/apm-9-recover [role]` | Reconstruct context after compaction or a lost conversation (e.g. `manager` or `frontend-agent`) |
+| `/apm-help` | Ask about APM, setup, troubleshooting or migration, before or during a session |
 
 ## CLI
 
@@ -31,15 +32,16 @@ Run these in a terminal in the project workspace:
 
 | Command | What it does |
 | :--- | :--- |
-| `apm init` | Initialise APM with official templates |
-| `apm custom -r owner/repo` | Initialise from a custom repository |
-| `apm update` | Archive the session and install an available update from its source |
+| `apm init` | Start a session with official templates |
+| `apm custom -r owner/repo` | Start a session from a custom repository |
+| `apm update` | Archive the session and install an available template update |
 | `apm archive` | Archive the session to `.apm/archives/`, then clear active session files and metadata |
+| `apm archive --dry-run` | Preview archival without changing files |
 | `apm archive --name my-feature` | Archive with a custom name |
 | `apm add -a claude` | Add an installation target |
 | `apm remove -a claude` | Remove an installation target |
-| `apm restore` | Restore installed skills and guides from session metadata |
-| `apm status` | Show current session metadata and installed skills and guides |
+| `apm restore` | Restore workspace instructions from session metadata |
+| `apm status` | Inspect an APM directory and check workspace instructions |
 
 For `--session-dir`, session naming and all other options, see the [CLI Guide](CLI_Guide.md).
 

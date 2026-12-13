@@ -39,9 +39,7 @@ Some points where you take part are built in. Before any code is written, you ap
 
 ## Installation
 
-Install APM with the [`agentic-pm`](https://www.npmjs.com/package/agentic-pm) CLI, which scaffolds the commands, guides, and skills that APM agents use into your project workspace. To get started, see [Getting Started](Getting_Started.md).
-
-If you want your AI assistant to explain APM concepts or help migrate from an older version, the [`apm-assist`](https://github.com/sdi2200262/agentic-project-management/tree/main/skills/apm-assist) skill can be installed into any project and answers questions by reading the live documentation. To change or distribute APM's templates, the [`apm-customization`](https://github.com/sdi2200262/agentic-project-management/tree/main/skills/apm-customization) skill guides your assistant through the source repository.
+Install APM with the [`agentic-pm`](https://www.npmjs.com/package/agentic-pm) CLI, which scaffolds the commands, guides, and skills that APM agents use into your project workspace. Every installation includes built-in help (`apm-help`, or `apm` in single-skill targets), so you can ask your agent about APM, setup or migration at any time. See [Getting Started](Getting_Started.md) to begin, or the [Customisation Guide](Customisation_Guide.md) to adapt APM's templates.
 
 ## Contributing
 

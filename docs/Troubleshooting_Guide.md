@@ -32,24 +32,24 @@ If compaction or a full context left inaccuracies in a Handoff, correct minor ga
 
 Keep the CLI up to date before installing newer templates. See [release compatibility](CLI_Guide.md#versioning) for version requirements.
 
-### Missing Installed Files
+### Missing or Differing Installed Files
 
-When [`apm status`](CLI_Guide.md#apm-status) reports missing paths for a target, run [`apm restore`](CLI_Guide.md#apm-restore) to recreate them from the release recorded in `.apm/metadata.json`. Session files remain in `.apm/`.
+When [`apm status`](CLI_Guide.md#apm-status) reports missing or differing instruction files, pass `--verbose` to inspect the paths and run [`apm restore`](CLI_Guide.md#apm-restore) to reinstall them from the release recorded in `.apm/metadata.json`. Session files remain in `.apm/`.
 
-### Upgrading to Templates v1.3.0
+### Upgrading to Templates v1.4.0
 
-APM v1.3.0 needs CLI v1.0.5 or later. Pause active agents with their work preserved, then update between APM sessions:
+APM v1.4.0 needs CLI v1.1.0 or later. Pause active agents with their work preserved, then update between APM sessions:
 
 ```bash
 npm install -g agentic-pm@latest
 apm update
 ```
 
-The update archives the current session, removes only obsolete recorded template files and installs fresh templates. If you are upgrading from v1.1.x or earlier and your `AGENTS.md` still has an `APM_RULES` block, keep any rules you still want as ordinary instructions and delete the markers. The CLI does not change `AGENTS.md`.
+The update archives the current session, removes obsolete recorded template files and installs fresh templates with built-in help (`apm-help`, or `apm` in single-skill targets). If you installed the retired `apm-assist` or `apm-customization` skills manually, remove those copies yourself.
 
-Updates from v1.1.0 keep `agents` and `claude`. For older installations, `codex`, `cursor`, `copilot`, `antigravity` and `opencode` map to `agents`. The `claude` target keeps its ID. The CLI drops unsupported targets when at least one installed target can be updated. If none can be updated, or the resulting targets conflict, it stops before changing files.
+If you are upgrading from v1.1.x or earlier and your `AGENTS.md` still has an `APM_RULES` block, keep any rules you still want as ordinary instructions and delete the markers. The CLI does not change `AGENTS.md`.
 
-If you installed a standalone APM skill in a directory that the CLI did not create, move it to your assistant's current skills directory yourself. Check `.apm/metadata.json` for the files managed by the CLI.
+Updates from v1.1.0 or later keep `agents` and `claude` (and the single-skill preview targets from v1.2.0 or later). For older installations, `codex`, `cursor`, `copilot`, `antigravity` and `opencode` map to `agents`. The CLI drops unsupported targets when at least one installed target can be updated. If none can be updated, or the resulting targets conflict, it stops before changing files.
 
 After the update, [start the Planner](Getting_Started.md#step-1-initiate-the-planner) in a new conversation.
 
@@ -57,4 +57,4 @@ After the update, [start the Planner](Getting_Started.md#step-1-initiate-the-pla
 
 For an installation the current CLI cannot manage, preserve its planning documents, logs and metadata before removing anything. Compare its files with the relevant [release notes](https://github.com/sdi2200262/agentic-project-management/blob/main/CHANGELOG.md) and keep your own assistant configuration.
 
-The optional [apm-assist skill](https://github.com/sdi2200262/agentic-project-management/tree/main/skills/apm-assist) can inspect the installation, propose a migration and carry it out after your approval. Follow the [skills README](https://github.com/sdi2200262/agentic-project-management/blob/main/skills/README.md) to install it in your assistant's skills directory.
+Once CLI v1.1.0 and Templates v1.4.0 are installed in a workspace, ask your agent (using `apm-help`, or `apm` in single-skill targets) to inspect your setup, propose a migration plan and apply it with your approval.
