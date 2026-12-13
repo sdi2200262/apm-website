@@ -14,7 +14,7 @@ APM runs on files that agents read and follow. This doc explains their structure
 | Type | Purpose | How it enters context |
 | :--- | :--- | :--- |
 | **Command skills** | Initiate roles, deliver messages, hand off, recover or summarise | Invoked by you, using your assistant's skill syntax |
-| **Shared skill** | Communication and Message Bus rules | Read by every role at initiation |
+| **Shared skills** | Communication and Message Bus rules (`apm-communication`), plus APM help (`apm-help`) | Every role reads communication at initiation and consults help on demand |
 | **Guides** | A procedure, such as Task Execution | Read at initiation by the roles that use it |
 | **Initial documents** | Starting structure for the Spec, Plan, Tracker and Index | Filled in and maintained during the session |
 | **Single-skill entry** | One `apm` skill for the research-preview targets | You can invoke it directly. An agent may also load it to suggest APM and starts a session with your agreement. |
@@ -37,7 +37,7 @@ For example, a Task Log with a non-Success `status` or `important_findings: true
 
 The build produces all four [installation targets](CLI_Guide.md#apm-init) from the same sources. All use `.apm/` for session files and workspace-root `AGENTS.md` for workspace conventions.
 
-Placeholders resolve paths, the template version and Claude-specific text. Instructions name skills without a command prefix because invocation syntax varies by assistant; procedures and document formats stay the same. See [The Build](Customisation_Guide.md#the-build) for source locations and configuration.
+Placeholders resolve paths, the template version and Claude-specific text. Instructions name skills without a command prefix because invocation syntax varies by assistant; procedures and document formats stay the same. See [What You Can Change](Customisation_Guide.md#what-you-can-change) and [`CUSTOMISATION.md`](https://github.com/sdi2200262/agentic-project-management/blob/main/CUSTOMISATION.md) for source locations and build configuration.
 
 ## Terminology
 

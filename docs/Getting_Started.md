@@ -15,7 +15,7 @@ You need Node.js 18.17 or newer in the 18.x series, or Node.js 20.5 or later. Us
 
 ## Installation
 
-Install the CLI. APM v1.3.0 needs CLI v1.0.5 or later:
+Install the CLI. APM v1.4.0 needs CLI v1.1.0 or later:
 
 ```bash
 npm install -g agentic-pm
@@ -33,10 +33,10 @@ Choose `agents` for agents using `AGENTS.md` and `.agents/skills/`, such as Code
 apm init -a agents claude
 ```
 
-The CLI installs skills and procedure guides for your target, plus session files under `.apm/`. See the [CLI Guide](CLI_Guide.md#installation) for local installation, [`apm init`](CLI_Guide.md#apm-init) for file paths and session naming, and [Selecting a Session Directory](CLI_Guide.md#selecting-a-session-directory) to place `.apm/` in a subdirectory.
+The CLI installs skills and procedure guides in your workspace, plus session files under `.apm/`. Every target includes built-in help, so you can ask your agent about APM, setup or migration in a new chat or during a session. See the [CLI Guide](CLI_Guide.md#installation) for local installation, [`apm init`](CLI_Guide.md#apm-init) for file paths and session naming, and [Selecting an APM Directory](CLI_Guide.md#selecting-an-apm-directory) to place `.apm/` in a subdirectory.
 
 :::tip[Version control and sharing]
-Want to version-control `.apm/`, or share a session across machines or with your team? See [Selecting a Session Directory](CLI_Guide.md#selecting-a-session-directory) and [`apm restore`](CLI_Guide.md#apm-restore).
+Want to version-control `.apm/`, or share a session across machines or with your team? See [Selecting an APM Directory](CLI_Guide.md#selecting-an-apm-directory) and [`apm restore`](CLI_Guide.md#apm-restore).
 :::
 
 APM's commands are skills. Examples here use Claude Code's `/` syntax; in Codex, use `$`, such as `$apm-1-initiate-planner`. Other assistants use their skill picker or chat syntax. Each APM agent works in its own conversation; keep active chats open.

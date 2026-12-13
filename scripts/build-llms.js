@@ -15,9 +15,9 @@ const DOC_ORDER = [
   { file: 'Workflow_Overview.md', slug: '/docs/workflow-overview', desc: 'Every procedure of the Planning Phase and the Implementation Phase, in order' },
   { file: 'Prompt_Engineering.md', slug: '/docs/prompt-engineering', desc: 'How APM\'s files (skills, guides and session documents) are organised and written, and why' },
   { file: 'Context_Engineering.md', slug: '/docs/context-engineering', desc: 'Why each role sees what it sees, and how context crosses conversations through shared files' },
-  { file: 'CLI_Guide.md', slug: '/docs/cli', desc: 'The agentic-pm CLI - all commands (init, archive, update, custom, add, remove, status), options, directory structure, and metadata schema' },
+  { file: 'CLI_Guide.md', slug: '/docs/cli', desc: 'The agentic-pm CLI - all commands (init, custom, status, archive, update, add, remove, restore), options, directory structure, and metadata schema' },
   { file: 'Troubleshooting_Guide.md', slug: '/docs/troubleshooting-guide', desc: 'Common issues in APM sessions, context recovery, and upgrading older installations' },
-  { file: 'Customisation_Guide.md', slug: '/docs/customisation-guide', desc: 'Custom repositories: forking APM, the build, what you can change, and sharing custom releases' },
+  { file: 'Customisation_Guide.md', slug: '/docs/customisation-guide', desc: 'Custom repositories: forking APM, what you can change, and sharing custom releases' },
   { file: 'Security_Guide.md', slug: '/docs/security', desc: 'Trust model for APM template bundles, what custom bundles can and cannot do, and mitigation strategies' },
 ];
 
@@ -57,7 +57,7 @@ let llmsTxt = `# Agentic Project Management (APM)
 
 APM addresses two problems of long LLM conversations: context decay (recall and reasoning weaken as context grows) and context pressure (each call costs more and nears the context window's limit). In the Planning Phase, a Planner works with the user to write two planning documents, the Spec and the Plan, and reviews lasting workspace conventions in AGENTS.md. In the Implementation Phase, a Manager coordinates the work, carrying out Tasks through subagents or handing them to Workers in separate conversations. The workflow is flexible. The agents can carry most of the work, or the user can step in wherever and however they see fit, such as with code reviews, manual testing or writing parts of the code, as productive friction that helps them keep authority over, and understanding of, the software being built. Session state lives in files under .apm/, outside any agent's context window.
 
-The installable apm-assist skill lets AI assistants answer questions about APM from these docs: ${siteUrl}/docs/introduction#installation
+Every APM installation includes built-in help (apm-help, or apm in single-skill targets) so AI assistants can answer questions about APM, setup and migration: ${siteUrl}/docs/introduction#installation
 
 The full documentation is available as a single file: ${siteUrl}/llms-full.txt
 
