@@ -29,29 +29,29 @@ Then run `apm init` in your project directory (with a local install, `npx apm in
 
 ## Commands
 
-Run `apm --help` for the list of commands and options. Commands use `./.apm/` in your current workspace by default; pass `--session-dir <dir>` on any command to target a `.apm/` directory in a subdirectory instead. See [Selecting a Session Directory](#selecting-a-session-directory).
+Run `apm --help` for commands and shared options, or `apm <command> --help` for one command. Commands use `./.apm/` in your workspace as the APM directory by default. Pass `--session-dir <dir>` (or `--dir <dir>`) with the parent of `.apm/` to target `<dir>/.apm/`; workspace instructions still install in the current directory. See [Selecting an APM Directory](#selecting-an-apm-directory).
 
 ### apm init
 
-Installs APM from the official releases, in a session directory without APM. If APM is already initialised there, it shows the current state and suggests `apm add`, `apm update`, or `apm archive`.
+Starts a session with official templates in an APM directory without an active session. If a session is already initialised there, it shows the current state and suggests `apm add`, `apm update`, or `apm archive`.
 
 ```bash
 apm init
 apm init -a claude -n my-feature
-apm init -a agents claude -t v1.3.0
+apm init -a agents claude -t v1.4.0
 ```
 
 | Flag | Description |
 | :--- | :--- |
-| `-t, --tag <tag>` | Install a specific release version |
-| `-a, --assistant <id...>` | Pre-select installation target(s) |
-| `-n, --name <name>` | Optional name for the new session |
-| `-f, --force` | Replace differing installed skills and guides without confirmation |
+| `-t, --tag <tag>` | Choose a template release |
+| `-a, --assistant <id...>` | Choose targets to install |
+| `-n, --name <name>` | Name the session |
+| `-f, --force` | Skip confirmation before replacing instructions |
 
-Without `--tag`, it selects the newest stable official release matching the CLI's major version, then checks the release's minimum CLI requirement. Each new session gets a generated session ID in `YYYY-MM-DD-<6-hex>` format and an optional name so you and your agents can distinguish active and archived sessions. Without `--name` or `-f` in an interactive terminal, the CLI prompts for a name. Choose an installation target (the file layout your assistant uses), or pass its ID with `-a`. The CLI installs:
+Without `--tag`, it selects the newest stable official release matching the CLI's major version, then checks the release's minimum CLI requirement. Each new session gets a generated session ID in `YYYY-MM-DD-<6-hex>` format and an optional name so you and your agents can distinguish active and archived sessions. Without `--name` or `-f` in an interactive terminal, the CLI prompts for the target and an optional session name (press `Esc` to step back). The CLI installs:
 
-- The `.apm/` directory with planning and tracking templates, the Memory Index, `.gitignore` for linked worktrees, and session metadata.
-- Command skills, the communication skill and procedure guides in the selected target's directories in the current workspace.
+- The `.apm/` directory with planning and tracking templates, the Memory Index, `.gitignore` for linked worktrees, and session metadata with SHA-256 hashes of workspace instructions.
+- Command skills, shared skills (`apm-communication` and `apm-help`) and procedure guides in the selected target's directories in the current workspace.
 
 Unchanged skills and guides in the workspace are left untouched. If an incoming file differs from an existing file in the workspace, the CLI lists the affected paths, warns that other sessions may use them, and asks for confirmation before replacing them. Pass `-f` to skip the prompt.
 
@@ -113,7 +113,7 @@ Pause active agents with their work preserved before updating. The CLI:
 4. Installs the new release, skipping unchanged files, consolidating targets it replaces and dropping unsupported targets.
 5. Writes fresh session metadata with a new session ID.
 
-Stable official installations update to the newest stable release. Pre-release installations offer available newer stable or pre-release versions. Custom installations offer newer releases from the same repository. To install a specific version, including a pre-release, use `apm init --tag <tag>` in a session directory without an active installation.
+Stable official installations update to the newest stable release. Pre-release installations offer available newer stable or pre-release versions. Custom installations offer newer releases from the same repository. To install a specific version, including a pre-release, use `apm init --tag <tag>` in an APM directory without an active session.
 
 ### apm archive
 
@@ -121,21 +121,23 @@ Archives the selected APM session or manages its existing archives.
 
 ```bash
 apm archive
-apm archive -n my-feature-v1
+apm archive --dry-run
+apm archive -n horse-tinder
 apm archive -l
-apm archive --delete my-feature-v1
+apm archive --delete horse-tinder
 apm archive --clear
 ```
 
 | Flag | Description |
 | :--- | :--- |
-| `-f, --force` | Skip confirmation prompt |
-| `-n, --name <name>` | Custom archive directory name |
-| `-l, --list` | List archived sessions with metadata |
-| `--delete <name>` | Delete a specific archive |
+| `--dry-run` | Preview archiving a session without changing files |
+| `-l, --list` | List archived sessions |
+| `-n, --name <name>` | Name the archive folder |
+| `--delete <name>` | Delete an archive by name |
 | `--clear` | Delete all archives |
+| `-f, --force` | Skip confirmation for destructive changes |
 
-Pause active agents with their work preserved before archiving. The archive folder defaults to the session name, then the session ID, or `session-YYYY-MM-DD-NNN` for older sessions without either. Without `--name` or `-f` in an interactive terminal, the CLI lets you edit that default before archiving. The CLI:
+Pause active agents with their work preserved before archiving. The archive folder defaults to the session name, then the session ID, or `session-YYYY-MM-DD-NNN` for older sessions without either. Run `apm archive --dry-run` first to preview the destination path, session files and linked worktree moves. Without `--name` or `-f` in an interactive terminal, the CLI lets you edit the default archive name before confirming (press `Esc` to go back). The CLI:
 
 1. Copies session files into `.apm/archives/<archive-name>/` and moves linked Git worktrees from `.apm/worktrees/` there, including uncommitted contents.
 2. Writes archive metadata and verifies preservation.
@@ -195,22 +197,29 @@ apm restore -f
 | :--- | :--- |
 | `-f, --force` | Replace differing installed skills and guides without confirmation |
 
-The CLI downloads the recorded release's bundles and compares file bytes against the workspace. Matching files stay untouched. If files are only missing, they are restored without prompting. If any workspace file differs from the release, the CLI lists the differing paths, warns that other sessions may use them, and asks for confirmation before writing. Declining cancels the entire restore. For custom repositories, it shows the security disclaimer unless saved with `skipDisclaimer`.
+The CLI downloads the recorded release's bundles. When `metadata.json` includes `instructionHashes`, it verifies the downloaded files against those hashes and stops if the release contents changed. It then compares those files with the workspace, leaves matches untouched, and restores missing files without prompting. If any workspace file differs, the CLI lists the differing paths, warns that other sessions may share them, and asks before replacing them; declining cancels the restore. Sessions without hashes still restore without modifying `metadata.json`. Custom repositories show the security disclaimer unless saved with `skipDisclaimer`.
 
 ### apm status
 
-Shows the selected session's metadata and checks whether its recorded skills and guides exist in the workspace.
+Inspects an APM directory and checks workspace instructions offline.
 
 ```bash
 apm status
-apm status --session-dir team
+apm status --session-dir my-apm-dir
+apm status --verbose
+apm status --json
 ```
 
-It shows the session directory and workspace, session ID and any session name, source repository, expected release and recorded CLI version, initialisation timestamp, recorded targets with path counts, and archive count. It checks only whether recorded paths exist in the workspace, not their contents, and suggests `apm restore` when paths are missing. If session metadata is missing, it shows any archives or suggests `apm init`. If the metadata exists but cannot be read, it reports an error.
+| Flag | Description |
+| :--- | :--- |
+| `--verbose` | Show affected files, template repository, start time and recorded CLI version |
+| `--json` | Print the status as JSON |
 
-## Selecting a Session Directory
+It shows the workspace, APM directory, archive count, immediate contents of `.apm/`, and any active session name and ID. With active session metadata, it checks workspace instructions against recorded SHA-256 hashes and reports matching, differing, missing and unverified file counts (older sessions without hashes show existing files as unverified). Pass `--verbose` to list affected paths and extra metadata, or `--json` for JSON output. When files are missing or differ, it suggests `apm status --verbose` and `apm restore`.
 
-APM separates installed skills and guides from session files. Every CLI command treats your current directory as the **workspace** where assistant skills and guides live, and uses `./.apm/` as the **session directory** by default. Pass `--session-dir <dir>` on any command, naming a directory inside the workspace, to store and read session files and metadata in `<dir>/.apm/` instead:
+## Selecting an APM Directory
+
+APM separates workspace instructions from session files. Every CLI command treats your working directory as the **workspace** where skills and guides install, and uses `./.apm/` as the **APM directory** by default. Pass `--session-dir <dir>` (or `--dir <dir>`) with the parent of `.apm/` inside the workspace to use `<dir>/.apm/` instead:
 
 ```bash
 apm init --session-dir team -a claude -n auth-refresh
@@ -218,11 +227,11 @@ apm status --session-dir team
 apm restore --session-dir team
 ```
 
-This lets you keep `.apm/` in its own repository checkout while agents still discover skills and sibling code repositories from the parent workspace, or run more than one active APM session from the same workspace. Using a separate session directory with official releases requires Templates v1.3.0 or later.
+This lets you keep `.apm/` in its own repository checkout while agents still discover skills and sibling code repositories from the parent workspace, or run more than one active APM session from the same workspace. The CLI refuses to run inside `.apm/` or use `~/.apm/` as a session or workspace. Using a separate APM directory with official releases requires Templates v1.3.0 or later.
 
-Multiple sessions managed from the same workspace share its installed skills and guides; commands that would overwrite differing files warn before changing them. Pass the same `--session-dir` to later CLI commands for that session, and name the non-default session directory when starting agent chats.
+Multiple sessions managed from the same workspace share its installed instructions; commands that would overwrite or remove shared files warn before changing them. Pass the same `--session-dir` to later CLI commands for that session, and tell your agent the APM directory path (such as `team/.apm/`) in new chats.
 
-You can track `.apm/` in Git, either inside your project repository or in a separate repository checkout. The included `.apm/.gitignore` excludes active and archived linked worktrees, and on a fresh clone or another machine you only need `apm restore`, with `--session-dir` if used, to recreate the installed skills and guides.
+You can track `.apm/` in Git, either inside your project repository or in a separate repository checkout. The included `.apm/.gitignore` excludes active and archived linked worktrees, and on a fresh clone or another machine you only need `apm restore`, with `--session-dir` if used, to recreate the workspace instructions.
 
 ## Directory Structure
 
@@ -239,7 +248,7 @@ project/
 │   │   └── index.md           # Lasting findings and summary links
 │   └── metadata.json          # Session metadata
 └── .agents/
-    ├── skills/                # Command and communication skills
+    ├── skills/                # Command, communication and help skills
     └── apm-guides/            # Procedure guides
 ```
 
@@ -254,9 +263,9 @@ The CLI and templates follow Semantic Versioning separately and share a major ve
 | **CLI** (`agentic-pm`) | npm | `npm install -g agentic-pm@latest` |
 | **Template releases** | GitHub Releases | `apm update` |
 
-CLI v1.x fetches only v1.x.x releases from the official repository. Custom repositories have no version filter. A release's optional `minCliVersion` applies to both sources. The CLI refuses installation when it is older than that minimum. Update the CLI before installing newer templates. Templates v1.3.0 require CLI v1.0.5 or later.
+CLI v1.x fetches only v1.x.x releases from the official repository. Custom repositories have no version filter. A release's optional `minCliVersion` applies to both sources. The CLI refuses installation when it is older than that minimum. Update the CLI before installing newer templates. Templates v1.4.0 require CLI v1.1.0 or later.
 
-The [changelog](https://github.com/sdi2200262/agentic-project-management/blob/main/CHANGELOG.md) labels changes by track. See [Troubleshooting](Troubleshooting_Guide.md#upgrading-to-templates-v130) for the v1.3.0 upgrade steps.
+The [changelog](https://github.com/sdi2200262/agentic-project-management/blob/main/CHANGELOG.md) labels changes by track. See [Troubleshooting](Troubleshooting_Guide.md#upgrading-to-templates-v140) for the v1.4.0 upgrade steps.
 
 ## Terminal Input
 
@@ -276,11 +285,12 @@ Each session has `.apm/metadata.json`. Every command reads it for the current st
 | `sessionName` | string | Optional session name; omitted when unset |
 | `source` | string | `"official"` or `"custom"` |
 | `repository` | string | Repository in `owner/repo` format |
-| `releaseVersion` | string | Release tag (e.g. `"v1.3.0"`) |
+| `releaseVersion` | string | Release tag (e.g. `"v1.4.0"`) |
 | `cliVersion` | string | CLI version last used to install or update the templates, or to add or remove a target |
 | `assistants` | string[] | Recorded target IDs (e.g. `["agents", "claude"]`) |
 | `assistantNames` | object | Display names by target ID; absent in older installations |
 | `installedFiles` | object | Map of target ID to installed file paths; `_apm` records shared session templates |
+| `instructionHashes` | object | SHA-256 hashes by workspace-relative instruction path; absent in sessions created before CLI 1.1.0 |
 | `installedAt` | string | ISO 8601 timestamp of installation |
 
 ### Archive Metadata
